@@ -7,32 +7,31 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		KeyboardStatsApp.swift in Sources = {isa = PBXBuildFile; fileRef = KeyboardStatsApp.swift; };
-		KeyboardStats.entitlements in Resources = {isa = PBXBuildFile; fileRef = KeyboardStats.entitlements; };
-		Assets.xcassets in Resources = {isa = PBXBuildFile; fileRef = Assets.xcassets; };
-		Preview Content in Resources = {isa = PBXBuildFile; fileRef = "Preview Content"; };
-		KeyboardMonitor.swift in Sources = {isa = PBXBuildFile; fileRef = KeyboardMonitor.swift; };
-		StatsManager.swift in Sources = {isa = PBXBuildFile; fileRef = StatsManager.swift; };
-		StatsView.swift in Sources = {isa = PBXBuildFile; fileRef = StatsView.swift; };
-		AppCategory.swift in Sources = {isa = PBXBuildFile; fileRef = AppCategory.swift; };
-		DailyStats.swift in Sources = {isa = PBXBuildFile; fileRef = DailyStats.swift; };
+		3A1B2C3D4E5F67890ABCDEF0 /* KeyboardStatsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDEF1 /* KeyboardStatsApp.swift */; };
+		3A1B2C3D4E5F67890ABCDEF2 /* KeyboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDEF3 /* KeyboardMonitor.swift */; };
+		3A1B2C3D4E5F67890ABCDEF4 /* StatsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDEF5 /* StatsManager.swift */; };
+		3A1B2C3D4E5F67890ABCDEF6 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDEF7 /* StatsView.swift */; };
+		3A1B2C3D4E5F67890ABCDEF8 /* AppCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDEF9 /* AppCategory.swift */; };
+		3A1B2C3D4E5F67890ABCDF00 /* DailyStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDF01 /* DailyStats.swift */; };
+		3A1B2C3D4E5F67890ABCDF02 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDF03 /* Assets.xcassets */; };
+		3A1B2C3D4E5F67890ABCDF04 /* Preview Content in Resources */ = {isa = PBXBuildFile; fileRef = 3A1B2C3D4E5F67890ABCDF05 /* Preview Content */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		KeyboardStats.app = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeyboardStats.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		KeyboardStatsApp.swift = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardStatsApp.swift; sourceTree = "<group>"; };
-		KeyboardStats.entitlements = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyboardStats.entitlements; sourceTree = "<group>"; };
-		Assets.xcassets = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		"Preview Content" = {isa = PBXFileReference; lastKnownFileType = folder; name = "Preview Content"; path = "KeyboardStats/Preview Content"; sourceTree = "<group>"; };
-		KeyboardMonitor.swift = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardMonitor.swift; sourceTree = "<group>"; };
-		StatsManager.swift = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsManager.swift; sourceTree = "<group>"; };
-		StatsView.swift = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
-		AppCategory.swift = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCategory.swift; sourceTree = "<group>"; };
-		DailyStats.swift = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStats.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDF10 /* KeyboardStats.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeyboardStats.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A1B2C3D4E5F67890ABCDEF1 /* KeyboardStatsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardStatsApp.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDF11 /* KeyboardStats.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyboardStats.entitlements; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDEF3 /* KeyboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardMonitor.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDEF5 /* StatsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsManager.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDEF7 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDEF9 /* AppCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCategory.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDF01 /* DailyStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStats.swift; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDF03 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3A1B2C3D4E5F67890ABCDF05 /* Preview Content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Preview Content"; path = "Preview Content"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		Frameworks = {
+		3A1B2C3D4E5F67890ABCDF20 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -42,26 +41,26 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		KeyboardStats = {
+		3A1B2C3D4E5F67890ABCDF30 /* KeyboardStats */ = {
 			isa = PBXGroup;
 			children = (
-				KeyboardStatsApp.swift,
-				KeyboardStats.entitlements,
-				Assets.xcassets,
-				"Preview Content",
-				KeyboardMonitor.swift,
-				StatsManager.swift,
-				StatsView.swift,
-				AppCategory.swift,
-				DailyStats.swift,
+				3A1B2C3D4E5F67890ABCDEF1 /* KeyboardStatsApp.swift */,
+				3A1B2C3D4E5F67890ABCDF11 /* KeyboardStats.entitlements */,
+				3A1B2C3D4E5F67890ABCDF03 /* Assets.xcassets */,
+				3A1B2C3D4E5F67890ABCDF05 /* Preview Content */,
+				3A1B2C3D4E5F67890ABCDEF3 /* KeyboardMonitor.swift */,
+				3A1B2C3D4E5F67890ABCDEF5 /* StatsManager.swift */,
+				3A1B2C3D4E5F67890ABCDEF7 /* StatsView.swift */,
+				3A1B2C3D4E5F67890ABCDEF9 /* AppCategory.swift */,
+				3A1B2C3D4E5F67890ABCDF01 /* DailyStats.swift */,
 			);
 			path = KeyboardStats;
 			sourceTree = "<group>";
 		};
-		Products = {
+		3A1B2C3D4E5F67890ABCDF31 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				KeyboardStats.app,
+				3A1B2C3D4E5F67890ABCDF10 /* KeyboardStats.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -69,13 +68,13 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		KeyboardStats = {
+		3A1B2C3D4E5F67890ABCDF40 /* KeyboardStats */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = BuildConfigurationList;
+			buildConfigurationList = 3A1B2C3D4E5F67890ABCDF41 /* Build configuration list for PBXNativeTarget "KeyboardStats" */;
 			buildPhases = (
-				Sources,
-				Frameworks,
-				Resources,
+				3A1B2C3D4E5F67890ABCDF50 /* Sources */,
+				3A1B2C3D4E5F67890ABCDF20 /* Frameworks */,
+				3A1B2C3D4E5F67890ABCDF51 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -83,25 +82,25 @@
 			);
 			name = KeyboardStats;
 			productName = KeyboardStats;
-			productReference = KeyboardStats.app;
+			productReference = 3A1B2C3D4E5F67890ABCDF10 /* KeyboardStats.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		Project = {
+		3A1B2C3D4E5F67890ABCDF60 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
-					KeyboardStats = {
+					3A1B2C3D4E5F67890ABCDF40 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
 			};
-			buildConfigurationList = ProjectBuildConfigurationList;
+			buildConfigurationList = 3A1B2C3D4E5F67890ABCDF61 /* Build configuration list for PBXProject "KeyboardStats" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -109,116 +108,46 @@
 				en,
 				Base,
 			);
-			mainGroup = KeyboardStats;
-			productRefGroup = Products;
+			mainGroup = 3A1B2C3D4E5F67890ABCDF30 /* KeyboardStats */;
+			productRefGroup = 3A1B2C3D4E5F67890ABCDF31 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				KeyboardStats,
+				3A1B2C3D4E5F67890ABCDF40 /* KeyboardStats */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		Resources = {
+		3A1B2C3D4E5F67890ABCDF51 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				Assets.xcassets in Resources,
-				Preview Content in Resources,
+				3A1B2C3D4E5F67890ABCDF02 /* Assets.xcassets in Resources */,
+				3A1B2C3D4E5F67890ABCDF04 /* Preview Content in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		Sources = {
+		3A1B2C3D4E5F67890ABCDF50 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				KeyboardStatsApp.swift in Sources,
-				KeyboardMonitor.swift in Sources,
-				StatsManager.swift in Sources,
-				StatsView.swift in Sources,
-				AppCategory.swift in Sources,
-				DailyStats.swift in Sources,
+				3A1B2C3D4E5F67890ABCDEF0 /* KeyboardStatsApp.swift in Sources */,
+				3A1B2C3D4E5F67890ABCDEF2 /* KeyboardMonitor.swift in Sources */,
+				3A1B2C3D4E5F67890ABCDEF4 /* StatsManager.swift in Sources */,
+				3A1B2C3D4E5F67890ABCDEF6 /* StatsView.swift in Sources */,
+				3A1B2C3D4E5F67890ABCDEF8 /* AppCategory.swift in Sources */,
+				3A1B2C3D4E5F67890ABCDF00 /* DailyStats.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		Debug = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = KeyboardStats/KeyboardStats.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"KeyboardStats/Preview Content\"";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access for voice input features.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "This app does not use the camera.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_macOS = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.keyboardstats.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		Release = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = KeyboardStats/KeyboardStats.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"KeyboardStats/Preview Content\"";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access for voice input features.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "This app does not use the camera.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_macOS = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.keyboardstats.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		ProjectDebug = {
+		3A1B2C3D4E5F67890ABCDF70 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -278,7 +207,7 @@
 			};
 			name = Debug;
 		};
-		ProjectRelease = {
+		3A1B2C3D4E5F67890ABCDF71 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -331,28 +260,80 @@
 			};
 			name = Release;
 		};
+		3A1B2C3D4E5F67890ABCDF72 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = KeyboardStats/KeyboardStats.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"KeyboardStats/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.keyboardstats.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3A1B2C3D4E5F67890ABCDF73 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = KeyboardStats/KeyboardStats.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"KeyboardStats/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.keyboardstats.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		BuildConfigurationList = {
+		3A1B2C3D4E5F67890ABCDF41 /* Build configuration list for PBXNativeTarget "KeyboardStats" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				Debug,
-				Release,
+				3A1B2C3D4E5F67890ABCDF72 /* Debug */,
+				3A1B2C3D4E5F67890ABCDF73 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		ProjectBuildConfigurationList = {
+		3A1B2C3D4E5F67890ABCDF61 /* Build configuration list for PBXProject "KeyboardStats" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				ProjectDebug,
-				ProjectRelease,
+				3A1B2C3D4E5F67890ABCDF70 /* Debug */,
+				3A1B2C3D4E5F67890ABCDF71 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = Project;
+	rootObject = 3A1B2C3D4E5F67890ABCDF60 /* Project object */;
 }
