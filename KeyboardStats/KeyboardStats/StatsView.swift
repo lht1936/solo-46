@@ -21,6 +21,9 @@ struct StatsView: View {
                     },
                     onOpenPreferences: {
                         keyboardMonitor.openSystemPreferences()
+                    },
+                    onRefreshPermissions: {
+                        keyboardMonitor.checkPermissions()
                     }
                 )
                 
@@ -57,6 +60,7 @@ struct HeaderView: View {
     let monitoringError: String?
     let onToggle: () -> Void
     let onOpenPreferences: () -> Void
+    let onRefreshPermissions: () -> Void
     
     var body: some View {
         VStack(spacing: 12) {
@@ -77,22 +81,38 @@ struct HeaderView: View {
                     .foregroundColor(.secondary)
             }
             
-            if let error = monitoringError {
+            if !permissionGranted {
                 VStack(spacing: 8) {
-                    Text(error)
+                    Text("需要辅助功能权限才能监控键盘输入")
                         .font(.caption)
-                        .foregroundColor(.red)
+                        .foregroundColor(.orange)
                         .multilineTextAlignment(.center)
                     
-                    Button(action: onOpenPreferences) {
-                        Label("打开系统设置", systemImage: "gear")
-                            .font(.caption)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 4)
-                            .background(Color.blue.opacity(0.1))
-                            .cornerRadius(4)
+                    HStack(spacing: 8) {
+                        Button(action: onOpenPreferences) {
+                            Label("打开系统设置", systemImage: "gear")
+                                .font(.caption)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 4)
+                                .background(Color.blue.opacity(0.1))
+                                .cornerRadius(4)
+                        }
+                        .buttonStyle(.plain)
+                        
+                        Button(action: onRefreshPermissions) {
+                            Label("检查权限", systemImage: "arrow.clockwise")
+                                .font(.caption)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 4)
+                                .background(Color.green.opacity(0.1))
+                                .cornerRadius(4)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
+                    
+                    Text("授权后请点击「检查权限」或重启应用")
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
                 }
             }
             

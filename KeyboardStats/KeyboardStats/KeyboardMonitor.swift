@@ -23,8 +23,16 @@ class KeyboardMonitor: ObservableObject {
     }
     
     func checkPermissions() {
+        DispatchQueue.main.async { [weak self] in
+            let trusted = AXIsProcessTrusted()
+            self?.permissionGranted = trusted
+        }
+    }
+    
+    func requestPermissions() {
         let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
-        permissionGranted = AXIsProcessTrustedWithOptions(options)
+        AXIsProcessTrustedWithOptions(options)
+        checkPermissions()
     }
     
     private func setupAppChangeObserver() {
@@ -70,7 +78,7 @@ class KeyboardMonitor: ObservableObject {
         checkPermissions()
         
         guard permissionGranted else {
-            monitoringError = "需要在系统设置中授予输入监控权限"
+            requestPermissions()
             return
         }
         
@@ -91,24 +99,20 @@ class KeyboardMonitor: ObservableObject {
         )
         
         guard let eventTap = eventTap else {
-            monitoringError = "无法创建事件监听器，请检查权限设置"
+            checkPermissions()
             return
         }
         
         runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
         
         guard let runLoopSource = runLoopSource else {
-            monitoringError = "无法创建运行循环源"
             return
         }
         
-        DispatchQueue.main.async {
-            CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
-            CGEvent.tapEnable(tap: eventTap, enable: true)
-        }
+        CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+        CGEvent.tapEnable(tap: eventTap, enable: true)
         
         isMonitoring = true
-        monitoringError = nil
         
         if let currentApp = NSWorkspace.shared.frontmostApplication {
             currentAppUsage = AppUsageRecord(
@@ -185,7 +189,11 @@ class KeyboardMonitor: ObservableObject {
     }
     
     func openSystemPreferences() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+        let prefpaneURL = URL(fileURLWithPath: "/System/Library/PreferencePanes/Security.prefPane")
+        if NSWorkspace.shared.open(prefpaneURL) {
+            return
+        }
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy") {
             NSWorkspace.shared.open(url)
         }
     }
