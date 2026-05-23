@@ -10,12 +10,17 @@ struct StatsView: View {
             VStack(spacing: 20) {
                 HeaderView(
                     isMonitoring: keyboardMonitor.isMonitoring,
+                    permissionGranted: keyboardMonitor.permissionGranted,
+                    monitoringError: keyboardMonitor.monitoringError,
                     onToggle: {
                         if keyboardMonitor.isMonitoring {
                             keyboardMonitor.stopMonitoring()
                         } else {
                             keyboardMonitor.startMonitoring()
                         }
+                    },
+                    onOpenPreferences: {
+                        keyboardMonitor.openSystemPreferences()
                     }
                 )
                 
@@ -48,7 +53,10 @@ struct StatsView: View {
 
 struct HeaderView: View {
     let isMonitoring: Bool
+    let permissionGranted: Bool
+    let monitoringError: String?
     let onToggle: () -> Void
+    let onOpenPreferences: () -> Void
     
     var body: some View {
         VStack(spacing: 12) {
@@ -62,29 +70,83 @@ struct HeaderView: View {
             
             HStack(spacing: 8) {
                 Circle()
-                    .fill(isMonitoring ? Color.green : Color.red)
+                    .fill(statusColor)
                     .frame(width: 8, height: 8)
-                Text(isMonitoring ? "正在监控中" : "监控已暂停")
+                Text(statusText)
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
             
+            if let error = monitoringError {
+                VStack(spacing: 8) {
+                    Text(error)
+                        .font(.caption)
+                        .foregroundColor(.red)
+                        .multilineTextAlignment(.center)
+                    
+                    Button(action: onOpenPreferences) {
+                        Label("打开系统设置", systemImage: "gear")
+                            .font(.caption)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 4)
+                            .background(Color.blue.opacity(0.1))
+                            .cornerRadius(4)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            
             Button(action: onToggle) {
-                Label(isMonitoring ? "暂停监控" : "开始监控", 
+                Label(buttonText, 
                       systemImage: isMonitoring ? "pause.fill" : "play.fill")
                     .frame(minWidth: 120)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 8)
-                    .background(isMonitoring ? Color.orange : Color.accentColor)
+                    .background(buttonColor)
                     .foregroundColor(.white)
                     .cornerRadius(8)
             }
             .buttonStyle(.plain)
+            .disabled(!permissionGranted && !isMonitoring)
         }
         .padding()
         .frame(maxWidth: .infinity)
         .background(Color(NSColor.controlBackgroundColor))
         .cornerRadius(12)
+    }
+    
+    private var statusColor: Color {
+        if isMonitoring {
+            return .green
+        } else if !permissionGranted {
+            return .orange
+        } else {
+            return .red
+        }
+    }
+    
+    private var statusText: String {
+        if isMonitoring {
+            return "正在监控中"
+        } else if !permissionGranted {
+            return "需要权限"
+        } else {
+            return "监控已暂停"
+        }
+    }
+    
+    private var buttonText: String {
+        if !permissionGranted {
+            return "需要权限"
+        }
+        return isMonitoring ? "暂停监控" : "开始监控"
+    }
+    
+    private var buttonColor: Color {
+        if !permissionGranted {
+            return .gray
+        }
+        return isMonitoring ? .orange : .accentColor
     }
 }
 

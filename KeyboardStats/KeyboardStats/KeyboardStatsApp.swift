@@ -4,6 +4,7 @@ import SwiftUI
 struct KeyboardStatsApp: App {
     @StateObject private var statsManager = StatsManager()
     @StateObject private var keyboardMonitor: KeyboardMonitor
+    @Environment(\.scenePhase) private var scenePhase
     
     init() {
         let manager = StatsManager()
@@ -15,6 +16,11 @@ struct KeyboardStatsApp: App {
         WindowGroup {
             StatsView(statsManager: statsManager, keyboardMonitor: keyboardMonitor)
                 .frame(minWidth: 450, minHeight: 700)
+                .onChange(of: scenePhase) { oldPhase, newPhase in
+                    if newPhase == .active {
+                        keyboardMonitor.checkPermissions()
+                    }
+                }
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)

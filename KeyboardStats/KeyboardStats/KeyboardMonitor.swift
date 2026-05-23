@@ -1,20 +1,30 @@
 import Foundation
 import AppKit
+import CoreGraphics
 
 class KeyboardMonitor: ObservableObject {
-    private var eventMonitor: Any?
+    private var eventTap: CFMachPort?
+    private var runLoopSource: CFRunLoopSource?
     private var lastKeyTime: Date?
     private var currentAppUsage: AppUsageRecord?
     private var typingStartTime: Date?
     private var windowObserver: NSObjectProtocol?
     
     @Published var isMonitoring = false
+    @Published var permissionGranted = false
+    @Published var monitoringError: String?
     
     private let statsManager: StatsManager
     
     init(statsManager: StatsManager) {
         self.statsManager = statsManager
+        checkPermissions()
         setupAppChangeObserver()
+    }
+    
+    func checkPermissions() {
+        let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
+        permissionGranted = AXIsProcessTrustedWithOptions(options)
     }
     
     private func setupAppChangeObserver() {
@@ -38,7 +48,9 @@ class KeyboardMonitor: ObservableObject {
                     bundleIdentifier: currentUsage.bundleIdentifier,
                     appName: currentUsage.appName
                 )
-                statsManager.addTypingTime(duration, for: category)
+                DispatchQueue.main.async {
+                    self.statsManager.addTypingTime(duration, for: category)
+                }
             }
         }
         
@@ -55,50 +67,108 @@ class KeyboardMonitor: ObservableObject {
     func startMonitoring() {
         guard !isMonitoring else { return }
         
-        eventMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.keyDown]) { [weak self] event in
-            self?.handleKeyEvent(event)
+        checkPermissions()
+        
+        guard permissionGranted else {
+            monitoringError = "需要在系统设置中授予输入监控权限"
+            return
         }
         
-        if eventMonitor != nil {
-            isMonitoring = true
-            handleAppChange(notification: Notification(name: NSWorkspace.didActivateApplicationNotification))
+        let eventMask = (1 << CGEventType.keyDown.rawValue)
+        
+        eventTap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: CGEventMask(eventMask),
+            callback: { proxy, type, event, refcon in
+                guard let refcon = refcon else { return Unmanaged.passUnretained(event) }
+                let monitor = Unmanaged<KeyboardMonitor>.fromOpaque(refcon).takeUnretainedValue()
+                monitor.handleCGEvent(type: type, event: event)
+                return Unmanaged.passUnretained(event)
+            },
+            userInfo: Unmanaged.passUnretained(self).toOpaque()
+        )
+        
+        guard let eventTap = eventTap else {
+            monitoringError = "无法创建事件监听器，请检查权限设置"
+            return
+        }
+        
+        runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
+        
+        guard let runLoopSource = runLoopSource else {
+            monitoringError = "无法创建运行循环源"
+            return
+        }
+        
+        DispatchQueue.main.async {
+            CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+            CGEvent.tapEnable(tap: eventTap, enable: true)
+        }
+        
+        isMonitoring = true
+        monitoringError = nil
+        
+        if let currentApp = NSWorkspace.shared.frontmostApplication {
+            currentAppUsage = AppUsageRecord(
+                bundleIdentifier: currentApp.bundleIdentifier,
+                appName: currentApp.localizedName,
+                startTime: Date(),
+                endTime: nil,
+                characterCount: 0,
+                deleteCount: 0
+            )
         }
     }
     
     func stopMonitoring() {
-        if let monitor = eventMonitor {
-            NSEvent.removeMonitor(monitor)
-            eventMonitor = nil
+        if let eventTap = eventTap {
+            CGEvent.tapEnable(tap: eventTap, enable: false)
+            if let runLoopSource = runLoopSource {
+                CFRunLoopRemoveSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+            }
+            CFMachPortInvalidate(eventTap)
+            self.eventTap = nil
+            self.runLoopSource = nil
         }
         isMonitoring = false
         currentAppUsage = nil
+        lastKeyTime = nil
+        typingStartTime = nil
     }
     
-    private func handleKeyEvent(_ event: NSEvent) {
-        let keyCode = event.keyCode
+    private func handleCGEvent(type: CGEventType, event: CGEvent) {
+        guard type == .keyDown else { return }
+        
+        let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
         let isDelete = (keyCode == 51 || keyCode == 117)
         
         let now = Date()
         
-        if let lastTime = lastKeyTime {
-            let interval = now.timeIntervalSince(lastTime)
-            if interval < 2.0 {
-                if typingStartTime == nil {
-                    typingStartTime = lastTime
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            
+            if let lastTime = self.lastKeyTime {
+                let interval = now.timeIntervalSince(lastTime)
+                if interval < 2.0 {
+                    if self.typingStartTime == nil {
+                        self.typingStartTime = lastTime
+                    }
+                    self.calculateTypingSpeed(at: now)
+                } else {
+                    self.typingStartTime = nil
                 }
-                calculateTypingSpeed(at: now)
-            } else {
-                typingStartTime = nil
             }
-        }
-        lastKeyTime = now
-        
-        if isDelete {
-            statsManager.recordDelete()
-            currentAppUsage?.deleteCount += 1
-        } else {
-            statsManager.recordCharacter()
-            currentAppUsage?.characterCount += 1
+            self.lastKeyTime = now
+            
+            if isDelete {
+                self.statsManager.recordDelete()
+                self.currentAppUsage?.deleteCount += 1
+            } else {
+                self.statsManager.recordCharacter()
+                self.currentAppUsage?.characterCount += 1
+            }
         }
     }
     
@@ -111,6 +181,12 @@ class KeyboardMonitor: ObservableObject {
         if chars > 10 {
             let cpm = Double(chars) / (duration / 60.0)
             statsManager.addTypingSpeedSample(cpm)
+        }
+    }
+    
+    func openSystemPreferences() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
         }
     }
     
